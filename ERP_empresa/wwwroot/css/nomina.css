@@ -1,0 +1,9 @@
+﻿/* Estilo para los recibos */
+.card-header {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.progress {
+    border-radius: 10px;
+}

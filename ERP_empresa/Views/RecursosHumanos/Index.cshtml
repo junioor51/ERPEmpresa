@@ -1,0 +1,371 @@
+﻿@{
+    ViewData["Title"] = "Recursos Humanos";
+    var empleados = ViewBag.Empleados as List<Empleado> ?? new List<Empleado>();
+    var objetivos = ViewBag.Objetivos as List<Objetivo> ?? new List<Objetivo>();
+
+    if (TempData["Error"] != null)
+    {
+        TempData.Remove("Error");
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/recursoshumanos.css" />
+}
+
+<div class="dashboard-wrapper">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Recursos Humanos</h1>
+        <p class="dashboard-subtitle">Gestión de empleados, objetivos y rendimiento</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row stats-row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">TOTAL EMPLEADOS</div>
+                        <div class="stat-value">@empleados.Count</div>
+                        <small class="text-muted">Registrados</small>
+                    </div>
+                    <div class="stat-icon-wrapper theme-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">ACTIVOS</div>
+                        <div class="stat-value">@empleados.Count(e => e.Activo)</div>
+                        <small class="text-muted">En planilla</small>
+                    </div>
+                    <div class="stat-icon-wrapper theme-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">OBJETIVOS ACTIVOS</div>
+                        <div class="stat-value">@objetivos.Count(o => o.Activo)</div>
+                        <small class="text-muted">En seguimiento</small>
+                    </div>
+                    <div class="stat-icon-wrapper theme-warning">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">CUMPLIMIENTO</div>
+                        <div class="stat-value">
+                            @{
+                                var promedio = objetivos.Any(o => o.Activo && o.PorcentajeCumplimiento > 0)
+                                    ? objetivos.Where(o => o.Activo && o.PorcentajeCumplimiento > 0).Average(o => o.PorcentajeCumplimiento).ToString("0")
+                                    : "0";
+                            }
+                            @promedio%
+                        </div>
+                        <small class="text-muted">Promedio</small>
+                    </div>
+                    <div class="stat-icon-wrapper theme-danger">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4" id="rrhhTabs" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="empleados-tab" data-bs-toggle="tab" data-bs-target="#empleados" type="button">
+                <i class="bi bi-people-fill me-2"></i>Empleados
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="objetivos-tab" data-bs-toggle="tab" data-bs-target="#objetivos" type="button">
+                <i class="bi bi-graph-up me-2"></i>Objetivos
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button">
+                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- ========== TAB EMPLEADOS ========== -->
+        <div class="tab-pane fade show active" id="empleados">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                    <h5 class="mb-0">Listado de empleados</h5>
+                    <div class="d-flex gap-2 mt-2 mt-sm-0">
+                        <div class="search-input-wrapper">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="text" id="searchEmpleado" class="form-control form-control-sm search-input" placeholder="Buscar empleado..." style="width: 220px;">
+                        </div>
+                        <a asp-action="Create" class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-lg me-1"></i>Nuevo
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-empleados" id="empleadosTable">
+                            <thead>
+                                <tr>
+                                    <th class="col-codigo">Código</th>
+                                    <th class="col-empleado">Empleado</th>
+                                    <th class="col-puesto">Puesto</th>
+                                    <th class="col-departamento">Departamento</th>
+                                    <th class="col-estado">Estado</th>
+                                    <th class="col-acciones">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (empleados.Any())
+                                {
+                                    foreach (var emp in empleados)
+                                    {
+                                        <tr>
+                                            <td class="fw-semibold">@emp.NumeroEmpleado</td>
+                                            <td>
+                                                <div class="fw-semibold">@emp.Nombres @emp.ApellidoPaterno</div>
+                                                <div class="text-muted small">@emp.EmailCorporativo</div>
+                                            </td>
+                                            <td>@(emp.Puesto?.Nombre ?? "N/A")</td>
+                                            <td>@(emp.Departamento?.Nombre ?? "N/A")</td>
+                                            <td>
+                                                @if (emp.Activo)
+                                                {
+                                                    <span class="badge bg-success">Activo</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Inactivo</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-info btn-details" data-id="@emp.EmpleadoID" title="Ver detalles">
+                                                    <i class="bi bi-eye-fill"></i>
+                                                </button>
+                                                <a asp-action="Edit" asp-route-id="@emp.EmpleadoID" class="btn btn-sm btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </a>
+                                                <button class="btn btn-sm btn-outline-danger btn-delete" data-id="@emp.EmpleadoID" title="Eliminar">
+                                                    <i class="bi bi-trash-fill"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5 text-muted">
+                                            <i class="bi bi-inbox-fill fs-1"></i>
+                                            <p class="mt-2">No hay empleados registrados</p>
+                                            <a asp-action="Create" class="btn btn-primary btn-sm">+ Agregar empleado</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <small class="text-muted">Mostrando <span id="empleadosMostrados">@empleados.Count</span> de @empleados.Count empleados</small>
+                        <small class="text-muted">Actualizado al día de hoy</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TAB OBJETIVOS ========== -->
+        <div class="tab-pane fade" id="objetivos">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                    <h5 class="mb-0">Listado de objetivos</h5>
+                    <div class="d-flex gap-2 mt-2 mt-sm-0">
+                        <div class="search-input-wrapper">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="text" id="searchObjetivo" class="form-control form-control-sm search-input" placeholder="Buscar objetivo..." style="width: 220px;">
+                        </div>
+                        <a asp-action="CreateObjetivo" class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-lg me-1"></i>Nuevo
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-objetivos" id="objetivosTable">
+                            <thead>
+                                <tr>
+                                    <th class="col-tipo">Tipo</th>
+                                    <th class="col-asignado">Asignado a</th>
+                                    <th class="col-objetivo">Objetivo</th>
+                                    <th class="col-progreso">Progreso</th>
+                                    <th class="col-porcentaje">%</th>
+                                    <th class="col-acciones">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (objetivos.Any())
+                                {
+                                    foreach (var item in objetivos)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge @(item.TipoObjetivo?.Nombre == "Individual" ? "bg-info" : "bg-warning")">
+                                                    @(item.TipoObjetivo?.Nombre ?? "N/A")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (item.TipoObjetivo?.Nombre == "Individual")
+                                                {
+                                                    <div class="fw-semibold">@(item.Empleado?.Nombres ?? "N/D") @(item.Empleado?.ApellidoPaterno ?? "")</div>
+                                                    <div class="text-muted small">Empleado</div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="fw-semibold">@(item.Departamento?.Nombre ?? "Departamento no asignado")</div>
+                                                    <div class="text-muted small">Departamento</div>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="fw-semibold">@item.NombreObjetivo</div>
+                                                <div class="text-muted small">Meta: @item.Meta</div>
+                                            </td>
+                                            <td style="min-width: 120px;">
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar @(item.PorcentajeCumplimiento >= 100 ? "bg-success" : "bg-primary")"
+                                                         role="progressbar"
+                                                         style="width: @item.PorcentajeCumplimiento%"></div>
+                                                </div>
+                                            </td>
+                                            <td class="fw-bold text-center">@item.PorcentajeCumplimiento.ToString("0")%</td>
+                                            <td>
+                                                <a asp-action="EditObjetivo" asp-route-id="@item.ObjetivoID" class="btn btn-sm btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </a>
+                                                <button class="btn btn-sm btn-outline-danger btn-delete-objetivo" data-id="@item.ObjetivoID" title="Eliminar">
+                                                    <i class="bi bi-trash-fill"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5 text-muted">
+                                            <i class="bi bi-inbox-fill fs-1"></i>
+                                            <p class="mt-2">No hay objetivos registrados</p>
+                                            <a asp-action="CreateObjetivo" class="btn btn-primary btn-sm">+ Agregar objetivo</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <small class="text-muted">Mostrando <span id="objetivosMostrados">@objetivos.Count</span> de @objetivos.Count objetivos</small>
+                        <small class="text-muted">Actualizado al día de hoy</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TAB DASHBOARD ========== -->
+        <div class="tab-pane fade" id="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Estadísticas de Rendimiento</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="cumplimientoChart" width="400" height="200"></canvas>
+                    <p class="text-muted text-center mt-3">Gráfico de cumplimiento de objetivos por departamento</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Detalle -->
+<div class="modal fade" id="detalleModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-body p-0" id="detalleContenido"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="~/js/recursoshumanos.js"></script>
+    <script>
+        $(document).ready(function() {
+        // Búsqueda en tabla de empleados
+        $('#searchEmpleado').on('keyup', function() {
+        var value = $(this).val().toLowerCase();
+        $('#empleadosTable tbody tr').filter(function() {
+        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+        });
+        $('#empleadosMostrados').text($('#empleadosTable tbody tr:visible').length);
+        });
+
+        // Búsqueda en tabla de objetivos
+        $('#searchObjetivo').on('keyup', function() {
+        var value = $(this).val().toLowerCase();
+        $('#objetivosTable tbody tr').filter(function() {
+        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+        });
+        $('#objetivosMostrados').text($('#objetivosTable tbody tr:visible').length);
+        });
+
+        // Eliminar empleado
+        $('.btn-delete').click(function() {
+        var id = $(this).data('id');
+        var nombre = $(this).closest('tr').find('td:eq(1) .fw-semibold').text();
+        if (confirm('¿Eliminar a ' + nombre + '?')) {
+        $.post('/RecursosHumanos/Delete', { id: id }).done(function() { location.reload(); });
+        }
+        });
+
+        // Eliminar objetivo
+        $('.btn-delete-objetivo').click(function() {
+        var id = $(this).data('id');
+        if (confirm('¿Eliminar este objetivo?')) {
+        $.post('/RecursosHumanos/DeleteObjetivo', { id: id }).done(function() { location.reload(); });
+        }
+        });
+
+        // Detalles
+        $('.btn-details').click(function() {
+        var id = $(this).data('id');
+        $.get('/RecursosHumanos/Details/' + id, function(data) {
+        $('#detalleContenido').html(data);
+        $('#detalleModal').modal('show');
+        });
+        });
+
+        setTimeout(function() { $('.alert').fadeOut('slow'); }, 5000);
+        });
+    </script>
+}

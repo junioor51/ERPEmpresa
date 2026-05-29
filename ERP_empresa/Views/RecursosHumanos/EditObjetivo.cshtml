@@ -1,0 +1,145 @@
+﻿@using ErpEmpresa.Models
+@model Objetivo
+
+@{
+    ViewData["Title"] = "Editar Objetivo";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/recursoshumanos.css" />
+}
+
+<div class="container-fluid">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Editar Objetivo</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="EditObjetivo" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ObjetivoID" />
+
+                @if (!ViewContext.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+                }
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TipoObjetivoID" class="form-label">Tipo de Objetivo *</label>
+                        <select asp-for="TipoObjetivoID" class="form-select" id="TipoObjetivoSelect">
+                            <option value="">Seleccione...</option>
+                            @if (ViewBag.TiposObjetivo != null)
+                            {
+                                foreach (var tipo in ViewBag.TiposObjetivo)
+                                {
+                                    <option value="@tipo.TipoObjetivoID">@tipo.Nombre</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="TipoObjetivoID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row" id="IndividualField" style="display: @(Model.TipoObjetivoID == 1 ? "block" : "none");">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="EmpleadoID" class="form-label">Empleado *</label>
+                        <select asp-for="EmpleadoID" class="form-select" asp-items="@(new SelectList(ViewBag.Empleados, "EmpleadoID", "Nombres"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="EmpleadoID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row" id="GrupalField" style="display: @(Model.TipoObjetivoID == 2 ? "block" : "none");">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DepartamentoID" class="form-label">Departamento *</label>
+                        <select asp-for="DepartamentoID" class="form-select" asp-items="@(new SelectList(ViewBag.Departamentos, "DepartamentoID", "Nombre"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="DepartamentoID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="NombreObjetivo" class="form-label">Nombre del Objetivo *</label>
+                        <input asp-for="NombreObjetivo" class="form-control" />
+                        <span asp-validation-for="NombreObjetivo" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Descripcion" class="form-label">Descripción</label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Meta" class="form-label">Meta *</label>
+                        <input asp-for="Meta" class="form-control" />
+                        <span asp-validation-for="Meta" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ValorMeta" class="form-label">Valor de la Meta *</label>
+                        <input asp-for="ValorMeta" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="ValorMeta" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ValorActual" class="form-label">Valor Actual</label>
+                        <input asp-for="ValorActual" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="ValorActual" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FechaInicio" class="form-label">Fecha de Inicio *</label>
+                        <input asp-for="FechaInicio" type="date" class="form-control" />
+                        <span asp-validation-for="FechaInicio" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FechaFin" class="form-label">Fecha de Fin *</label>
+                        <input asp-for="FechaFin" type="date" class="form-control" />
+                        <span asp-validation-for="FechaFin" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/recursoshumanos.js"></script>
+    <script>
+        $(document).ready(function() {
+        $('#TipoObjetivoSelect').change(function() {
+        var selectedValue = parseInt($(this).val());
+        if (selectedValue === 1) {
+        $('#IndividualField').show();
+        $('#GrupalField').hide();
+        } else if (selectedValue === 2) {
+        $('#IndividualField').hide();
+        $('#GrupalField').show();
+        } else {
+        $('#IndividualField').hide();
+        $('#GrupalField').hide();
+        }
+        });
+        });
+    </script>
+}

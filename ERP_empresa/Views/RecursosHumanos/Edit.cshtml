@@ -1,0 +1,277 @@
+﻿@using ErpEmpresa.Models
+@model Empleado
+
+@{
+    ViewData["Title"] = "Editar Empleado";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/recursoshumanos.css" />
+}
+
+<div class="container-fluid">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Editar Empleado: @Model.Nombres @Model.ApellidoPaterno</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="EmpleadoID" />
+
+                @if (!ViewContext.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+                }
+
+                <!-- Datos Personales -->
+                <div class="section-title mb-3">
+                    <h6 class="text-primary">Datos Personales</h6>
+                    <hr />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="NumeroEmpleado" class="form-label">Número de Empleado *</label>
+                        <input asp-for="NumeroEmpleado" class="form-control" />
+                        <span asp-validation-for="NumeroEmpleado" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="DNI" class="form-label">DNI *</label>
+                        <input asp-for="DNI" class="form-control" maxlength="8" />
+                        <span asp-validation-for="DNI" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="RUC" class="form-label">RUC</label>
+                        <input asp-for="RUC" class="form-control" maxlength="11" />
+                        <span asp-validation-for="RUC" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Nombres" class="form-label">Nombres *</label>
+                        <input asp-for="Nombres" class="form-control" />
+                        <span asp-validation-for="Nombres" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="ApellidoPaterno" class="form-label">Apellido Paterno *</label>
+                        <input asp-for="ApellidoPaterno" class="form-control" />
+                        <span asp-validation-for="ApellidoPaterno" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="ApellidoMaterno" class="form-label">Apellido Materno</label>
+                        <input asp-for="ApellidoMaterno" class="form-control" />
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Genero" class="form-label">Género *</label>
+                        <select asp-for="Genero" class="form-select">
+                            <option value="">Seleccione...</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+                            <option value="O">Otro</option>
+                        </select>
+                        <span asp-validation-for="Genero" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="FechaNacimiento" class="form-label">Fecha de Nacimiento *</label>
+                        <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="EstadoCivil" class="form-label">Estado Civil *</label>
+                        <select asp-for="EstadoCivil" class="form-select">
+                            <option value="">Seleccione...</option>
+                            <option>Soltero/a</option>
+                            <option>Casado/a</option>
+                            <option>Divorciado/a</option>
+                            <option>Viudo/a</option>
+                            <option>Conviviente</option>
+                        </select>
+                        <span asp-validation-for="EstadoCivil" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Contacto -->
+                <div class="section-title mb-3 mt-4">
+                    <h6 class="text-primary">Contacto</h6>
+                    <hr />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="EmailPersonal" class="form-label">Email Personal *</label>
+                        <input asp-for="EmailPersonal" type="email" class="form-control" />
+                        <span asp-validation-for="EmailPersonal" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="EmailCorporativo" class="form-label">Email Corporativo *</label>
+                        <input asp-for="EmailCorporativo" type="email" class="form-control" />
+                        <span asp-validation-for="EmailCorporativo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="TelefonoPersonal" class="form-label">Teléfono Personal *</label>
+                        <input asp-for="TelefonoPersonal" class="form-control" maxlength="9" />
+                        <span asp-validation-for="TelefonoPersonal" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="TelefonoOficina" class="form-label">Teléfono Oficina</label>
+                        <input asp-for="TelefonoOficina" class="form-control" maxlength="9" />
+                    </div>
+                </div>
+
+                <!-- Dirección (simplificada) -->
+                <div class="section-title mb-3 mt-4">
+                    <h6 class="text-primary">Dirección</h6>
+                    <hr />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Direccion" class="form-label">Dirección *</label>
+                        <input asp-for="Direccion" class="form-control" />
+                        <span asp-validation-for="Direccion" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Distrito" class="form-label">Distrito *</label>
+                        <input asp-for="Distrito" class="form-control" />
+                        <span asp-validation-for="Distrito" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Provincia" class="form-label">Provincia *</label>
+                        <input asp-for="Provincia" class="form-control" />
+                        <span asp-validation-for="Provincia" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="DepartamentoPeru" class="form-label">Departamento *</label>
+                        <input asp-for="DepartamentoPeru" class="form-control" />
+                        <span asp-validation-for="DepartamentoPeru" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Datos Bancarios -->
+                <div class="section-title mb-3 mt-4">
+                    <h6 class="text-primary">Datos Bancarios</h6>
+                    <hr />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="BancoID" class="form-label">Banco *</label>
+                        <select asp-for="BancoID" class="form-select" asp-items="@(new SelectList(ViewBag.Bancos, "BancoID", "Nombre"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="BancoID" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="TipoCuentaID" class="form-label">Tipo de Cuenta *</label>
+                        <select asp-for="TipoCuentaID" class="form-select" asp-items="@(new SelectList(ViewBag.TiposCuenta, "TipoCuentaID", "Nombre"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="TipoCuentaID" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="NumeroCuenta" class="form-label">Número de Cuenta *</label>
+                        <input asp-for="NumeroCuenta" class="form-control" />
+                        <span asp-validation-for="NumeroCuenta" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="CCI" class="form-label">CCI</label>
+                        <input asp-for="CCI" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- Datos Contractuales -->
+                <div class="section-title mb-3 mt-4">
+                    <h6 class="text-primary">Datos Contractuales</h6>
+                    <hr />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="FechaIngreso" class="form-label">Fecha de Ingreso *</label>
+                        <input asp-for="FechaIngreso" type="date" class="form-control" />
+                        <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="TipoContratoID" class="form-label">Tipo de Contrato *</label>
+                        <select asp-for="TipoContratoID" class="form-select" asp-items="@(new SelectList(ViewBag.TiposContrato, "TipoContratoID", "Nombre"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="TipoContratoID" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="PuestoID" class="form-label">Puesto *</label>
+                        <select asp-for="PuestoID" class="form-select" asp-items="@(new SelectList(ViewBag.Puestos, "PuestoID", "Nombre"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="PuestoID" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="DepartamentoID" class="form-label">Departamento de Trabajo *</label>
+                        <select asp-for="DepartamentoID" class="form-select" asp-items="@(new SelectList(ViewBag.Departamentos, "DepartamentoID", "Nombre"))">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="DepartamentoID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="SalarioBase" class="form-label">Salario Base (S/) *</label>
+                        <input asp-for="SalarioBase" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="SalarioBase" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="SistemaPension" class="form-label">Sistema de Pensión *</label>
+                        <select asp-for="SistemaPension" class="form-select">
+                            <option value="AFP">AFP</option>
+                            <option value="ONP">ONP</option>
+                        </select>
+                        <span asp-validation-for="SistemaPension" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="AFP" class="form-label">AFP</label>
+                        <select asp-for="AFP" class="form-select">
+                            <option value="">Seleccione...</option>
+                            <option>Habitat</option>
+                            <option>Prima</option>
+                            <option>Integra</option>
+                            <option>Profuturo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/recursoshumanos.js"></script>
+    <script>
+        $(document).ready(function() {
+        // Remover clases de error visual al cargar
+        $('.is-invalid').removeClass('is-invalid');
+        $('.field-validation-error').remove();
+        $('.text-danger').empty();
+        });
+    </script>
+}
