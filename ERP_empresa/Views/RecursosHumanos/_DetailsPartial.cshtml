@@ -1,0 +1,279 @@
+﻿@using ErpEmpresa.Models
+@model Empleado
+
+<div class="container-fluid p-0">
+    <!-- Encabezado con foto y nombre -->
+    <div class="detail-header bg-gradient-primary text-white p-4">
+        <div class="d-flex align-items-center">
+            <div class="avatar-circle-large bg-white text-primary me-3">
+                <span>@(Model.Nombres?.Substring(0, 1) ?? "")@(Model.ApellidoPaterno?.Substring(0, 1) ?? "")</span>
+            </div>
+            <div>
+                <h3 class="mb-0">@Model.Nombres @Model.ApellidoPaterno @Model.ApellidoMaterno</h3>
+                <p class="mb-0 opacity-75">
+                    <i class="bi bi-briefcase-fill me-1"></i> @(Model.Puesto?.Nombre ?? "Sin puesto") |
+                    <i class="bi bi-building-fill me-1"></i> @(Model.Departamento?.Nombre ?? "Sin departamento")
+                </p>
+                <span class="badge bg-success mt-1">
+                    <i class="bi bi-check-circle-fill me-1"></i> Activo
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido del detalle -->
+    <div class="detail-body p-4">
+        <div class="row">
+            <!-- Columna Izquierda -->
+            <div class="col-md-6">
+                <!-- Información Personal -->
+                <div class="detail-section mb-4">
+                    <h6 class="section-title">
+                        <i class="bi bi-person-fill text-primary me-2"></i> Información Personal
+                    </h6>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Número de Empleado:</span>
+                            <span class="detail-value">@Model.NumeroEmpleado</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">DNI:</span>
+                            <span class="detail-value">@Model.DNI</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">RUC:</span>
+                            <span class="detail-value">@(string.IsNullOrEmpty(Model.RUC) ? "No registrado" : Model.RUC)</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Fecha de Nacimiento:</span>
+                            <span class="detail-value">@Model.FechaNacimiento.ToString("dd/MM/yyyy")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Género:</span>
+                            <span class="detail-value">
+                                @(Model.Genero == "M" ? "Masculino" : Model.Genero == "F" ? "Femenino" : "Otro")
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Estado Civil:</span>
+                            <span class="detail-value">@Model.EstadoCivil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="detail-section mb-4">
+                    <h6 class="section-title">
+                        <i class="bi bi-envelope-fill text-primary me-2"></i> Información de Contacto
+                    </h6>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Email Personal:</span>
+                            <span class="detail-value">@Model.EmailPersonal</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email Corporativo:</span>
+                            <span class="detail-value">@Model.EmailCorporativo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Teléfono Personal:</span>
+                            <span class="detail-value">@Model.TelefonoPersonal</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Teléfono Oficina:</span>
+                            <span class="detail-value">@(string.IsNullOrEmpty(Model.TelefonoOficina) ? "No registrado" : Model.TelefonoOficina)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dirección -->
+                <div class="detail-section mb-4">
+                    <h6 class="section-title">
+                        <i class="bi bi-geo-alt-fill text-primary me-2"></i> Dirección
+                    </h6>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Dirección:</span>
+                            <span class="detail-value">@Model.Direccion</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Distrito:</span>
+                            <span class="detail-value">@Model.Distrito</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Provincia:</span>
+                            <span class="detail-value">@Model.Provincia</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Departamento:</span>
+                            <span class="detail-value">@Model.DepartamentoPeru</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha -->
+            <div class="col-md-6">
+                <!-- Datos Bancarios -->
+                <div class="detail-section mb-4">
+                    <h6 class="section-title">
+                        <i class="bi bi-bank-fill text-primary me-2"></i> Datos Bancarios
+                    </h6>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Banco:</span>
+                            <span class="detail-value">@(Model.Banco?.Nombre ?? "No registrado")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Tipo de Cuenta:</span>
+                            <span class="detail-value">@(Model.TipoCuenta?.Nombre ?? "No registrado")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Número de Cuenta:</span>
+                            <span class="detail-value">@Model.NumeroCuenta</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">CCI:</span>
+                            <span class="detail-value">@(string.IsNullOrEmpty(Model.CCI) ? "No registrado" : Model.CCI)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Datos Contractuales -->
+                <div class="detail-section mb-4">
+                    <h6 class="section-title">
+                        <i class="bi bi-file-text-fill text-primary me-2"></i> Datos Contractuales
+                    </h6>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Fecha de Ingreso:</span>
+                            <span class="detail-value">@Model.FechaIngreso.ToString("dd/MM/yyyy")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Antigüedad:</span>
+                            <span class="detail-value">
+                                @{
+                                    var antiguedad = DateTime.Now.Year - Model.FechaIngreso.Year;
+                                    if (Model.FechaIngreso.Date > DateTime.Now.AddYears(-antiguedad)) antiguedad--;
+                                }
+                                @antiguedad años
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Tipo de Contrato:</span>
+                            <span class="detail-value">@(Model.TipoContrato?.Nombre ?? "No registrado")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Puesto:</span>
+                            <span class="detail-value">@(Model.Puesto?.Nombre ?? "No registrado")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Departamento:</span>
+                            <span class="detail-value">@(Model.Departamento?.Nombre ?? "No registrado")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Salario Base:</span>
+                            <span class="detail-value">S/ @Model.SalarioBase.ToString("N2")</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sistema de Pensión:</span>
+                            <span class="detail-value">@Model.SistemaPension</span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.AFP))
+                        {
+                            <div class="detail-item">
+                                <span class="detail-label">AFP:</span>
+                                <span class="detail-value">@Model.AFP</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón Cerrar al final -->
+        <div class="text-center mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+                <i class="bi bi-x-circle-fill me-2"></i> Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .avatar-circle-large {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .detail-section {
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        padding: 1rem;
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6c757d;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.85rem;
+        min-width: 140px;
+    }
+
+    .detail-value {
+        color: #212529;
+        font-size: 0.85rem;
+        text-align: right;
+        word-break: break-word;
+        max-width: 60%;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .detail-item {
+            flex-direction: column;
+        }
+
+        .detail-label {
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            text-align: left;
+            max-width: 100%;
+        }
+    }
+</style>

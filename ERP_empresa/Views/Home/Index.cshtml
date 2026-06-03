@@ -1,0 +1,208 @@
+@model ErpEmpresa.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-wrapper">
+    <!-- Top Action Header -->
+    <div class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="dashboard-title">Dashboard</h1>
+            <p class="dashboard-subtitle">Resumen general del sistema. Selecciona un módulo para comenzar.</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline-secondary btn-reports me-2">
+                <i class="bi bi-bar-chart-line-fill me-2"></i> Reportes
+            </button>
+            <button class="btn btn-config">
+                <i class="bi bi-gear-fill me-2"></i> Configurar
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards Row -->
+    <div class="row stats-row mb-4">
+        @foreach (var stat in Model.Stats)
+        {
+            <div class="col-md-6 col-lg-3 mb-3 mb-lg-0">
+                <div class="stat-card shadow-sm h-100">
+                    <div class="stat-card-body d-flex align-items-center">
+                        <div class="stat-icon-wrapper theme-@stat.ColorTheme">
+                            <i class="bi @stat.Icon"></i>
+                        </div>
+                        <div class="stat-info ms-3">
+                            <span class="stat-label text-muted d-block">@stat.Title</span>
+                            <span class="stat-value d-block">@stat.Value</span>
+                            <span class="stat-trend d-inline-flex align-items-center">
+                                <i class="bi bi-arrow-up-short"></i>
+                                @stat.TrendText
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Sub-header bar: Breadcrumb + Search + Profile -->
+    <div class="subheader-bar d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 p-3 bg-white rounded-3 shadow-sm">
+        <div class="breadcrumb-container mb-3 mb-md-0">
+            <span class="breadcrumb-item-custom active">Inicio</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item-custom">Dashboard</span>
+        </div>
+        
+        <div class="subheader-right-actions d-flex align-items-center w-100 w-md-auto justify-content-between justify-content-md-end">
+            <!-- Search Bar -->
+            <div class="search-input-wrapper me-3">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" id="module-search" class="form-control rounded-pill search-input" placeholder="Buscar módulos..." autocomplete="off">
+            </div>
+
+            <!-- Notifications & Profile -->
+            <div class="d-flex align-items-center">
+                <!-- Notifications -->
+                <div class="notifications-btn position-relative me-4">
+                    <i class="bi bi-bell"></i>
+                    @if (Model.NotificationCount > 0)
+                    {
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light notification-badge">
+                            @Model.NotificationCount
+                        </span>
+                    }
+                </div>
+
+                <!-- User Profile -->
+                <div class="user-profile d-flex align-items-center">
+                    <div class="avatar-circle">
+                        <span>AD</span>
+                    </div>
+                    <div class="user-details ms-2 d-none d-sm-block">
+                        <span class="user-name d-block">@Model.CurrentUser</span>
+                        <span class="user-role d-block">@Model.CurrentRole</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules Section Header & Tabs -->
+    <div class="modules-section-header d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-4">
+        <div class="section-title-wrapper mb-3 mb-lg-0">
+            <h2 class="modules-section-title">Módulos del Sistema</h2>
+            <p class="modules-section-subtitle mb-0">Accede a cada área funcional del ERP</p>
+        </div>
+        
+        <div class="filter-tabs-wrapper">
+            <ul class="nav filter-tabs">
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill active" data-filter="all">Todos</button>
+                </li>
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill" data-filter="gestion">Gestión</button>
+                </li>
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill" data-filter="comercial">Comercial</button>
+                </li>
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill" data-filter="operaciones">Operaciones</button>
+                </li>
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill" data-filter="finanzas">Finanzas</button>
+                </li>
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill" data-filter="rrhh">RRHH</button>
+                </li>
+                <li class="filter-tab-item">
+                    <button class="filter-tab-pill" data-filter="sistema">Sistema</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modules Grid -->
+    <div class="modules-grid-container" id="modules-grid">
+        @foreach (var module in Model.Modules)
+        {
+            <div class="module-card-wrapper" data-title="@module.Title.ToLower()" data-desc="@module.Description.ToLower()" data-category="@module.Category">
+                <a href="@Url.Action(module.ActionName, module.ControllerName, new { id = module.RouteId })" class="module-card-link">
+                    <div class="module-card shadow-sm h-100">
+                        <div class="module-card-body">
+                            <!-- Top Icon -->
+                            <div class="module-icon-container theme-@module.ColorTheme mb-3">
+                                <i class="bi @module.Icon"></i>
+                            </div>
+
+                            <!-- Title & Description -->
+                            <h5 class="module-card-title">@module.Title</h5>
+                            <p class="module-card-text text-muted">@module.Description</p>
+                        </div>
+
+                        <!-- Footer Info & Arrow -->
+                        <div class="module-card-footer d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            <span class="module-card-badge">@module.FooterText</span>
+                            <div class="module-card-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var activeFilter = 'all';
+
+            // Combined search & tab filter function
+            function filterModules() {
+                var searchText = $('#module-search').val().toLowerCase().trim();
+                
+                $('.module-card-wrapper').each(function () {
+                    var card = $(this);
+                    var title = card.data('title');
+                    var desc = card.data('desc');
+                    var category = card.data('category');
+                    
+                    var matchesSearch = searchText === '' || title.includes(searchText) || desc.includes(searchText);
+                    var matchesTab = activeFilter === 'all' || category === activeFilter;
+                    
+                    if (matchesSearch && matchesTab) {
+                        card.fadeIn(200);
+                    } else {
+                        card.fadeOut(100);
+                    }
+                });
+            }
+
+            // Search Bar Input Listener
+            $('#module-search').on('input', filterModules);
+
+            // Category Tab Click Listener
+            $('.filter-tab-pill').on('click', function () {
+                $('.filter-tab-pill').removeClass('active');
+                $(this).addClass('active');
+                
+                activeFilter = $(this).data('filter');
+                filterModules();
+            });
+            
+            // Add subtle click animations or feedback to cards
+            $('.module-card').on('click', function(e) {
+                var ripple = $('<span class="card-ripple"></span>');
+                $(this).append(ripple);
+                var x = e.pageX - $(this).offset().left;
+                var y = e.pageY - $(this).offset().top;
+                ripple.css({
+                    top: y + 'px',
+                    left: x + 'px'
+                });
+                setTimeout(function() {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+}

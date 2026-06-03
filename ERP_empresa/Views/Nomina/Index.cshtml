@@ -1,0 +1,72 @@
+﻿@using ErpEmpresa.Models
+@model List<NominaCabecera>
+
+@{
+    ViewData["Title"] = "Gestión de Nóminas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/nomina.css" />
+}
+
+<div class="container-fluid">
+    <ul class="nav nav-tabs" id="nominaTabs">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#historial">Historial de Nóminas</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#procesar">Procesar Nueva Nómina</button></li>
+    </ul>
+
+    <div class="tab-content mt-3">
+        <!-- Tab Historial -->
+        <div class="tab-pane fade show active" id="historial">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <h5>Liquidaciones Procesadas</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr><th>Período</th><th>Total Pagado</th><th>Estado</th><th>Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var n in Model)
+                                {
+                                    <tr>
+                                        <td>@n.PeriodoInicio.ToString("MMM yyyy") - @n.PeriodoFin.ToString("MMM yyyy")</td>
+                                        <td>@n.TotalNeto.ToString("C")</td>
+                                        <td><span class="badge @(n.Estado == "Pagada" ? "bg-success" : "bg-warning")">@n.Estado</span></td>
+                                        <td><a asp-action="Detalle"asp-route-id="@n.NominaID"class="btn btn-sm btn-info">Ver Detalle</a>
+                                            <a asp-action="ExportarExcel"asp-route-id="@n.NominaID"class="btn btn-sm btn-success">Excel</a>
+                                            <a asp-action="ExportarPDF"asp-route-id="@n.NominaID"target="_blank"class="btn btn-sm btn-danger">PDF</a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="4">No hay nóminas registradas.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Procesar -->
+        <div class="tab-pane fade" id="procesar">
+            <div class="card shadow-sm">
+                <form method="post" asp-action="Procesar">
+                    <div class="card-body">
+                        <h5>Procesar Nuevo Período</h5>
+                        <div class="row">
+                            <div class="col-md-6"><label>Fecha Inicio</label><input type="date" name="periodoInicio" class="form-control" /></div>
+                            <div class="col-md-6"><label>Fecha Fin</label><input type="date" name="periodoFin" class="form-control" /></div>
+                        </div>
+                        <button class="btn btn-primary mt-3">Procesar Nómina</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

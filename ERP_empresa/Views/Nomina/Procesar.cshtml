@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Procesar Nómina";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">
+                Procesar Nómina
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Procesar" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Período Inicio
+                        </label>
+
+                        <input type="date"
+                               name="periodoInicio"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Período Fin
+                        </label>
+
+                        <input type="date"
+                               name="periodoFin"
+                               class="form-control"
+                               required />
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Procesar Nómina
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

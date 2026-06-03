@@ -1,0 +1,133 @@
+﻿@using ErpEmpresa.Models
+@model NominaCabecera
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header text-center">
+
+            <h3 class="mb-2">
+                Comprobante de Pago
+            </h3>
+
+            <div class="text-muted">
+                Período:
+                @Model.PeriodoInicio.ToString("dd/MM/yyyy")
+                -
+                @Model.PeriodoFin.ToString("dd/MM/yyyy")
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Detalles != null && Model.Detalles.Any())
+            {
+                foreach (var det in Model.Detalles)
+                {
+                    <div class="card mb-4 border-0 shadow-sm">
+
+                        <div class="card-body">
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-8">
+                                    <h5 class="fw-bold">
+                                        @det.Empleado?.Nombres
+                                        @det.Empleado?.ApellidoPaterno
+                                    </h5>
+
+                                    <div class="text-muted">
+                                        @det.Empleado?.Puesto?.Nombre
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 text-end">
+                                    <span class="badge bg-success">
+                                        Neto:
+                                        @det.TotalNeto.ToString("C")
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <div class="card total-card mb-3">
+
+                                        <div class="card-body">
+
+                                            <h6 class="fw-bold text-primary">
+                                                Percepciones
+                                            </h6>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span>Sueldo Base</span>
+                                                <span>
+                                                    @det.SalarioBasePeriodo.ToString("C")
+                                                </span>
+                                            </div>
+
+                                            <hr />
+
+                                            <div class="d-flex justify-content-between fw-bold">
+                                                <span>Total</span>
+                                                <span>
+                                                    @det.TotalPercepciones.ToString("C")
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <div class="card total-card mb-3">
+
+                                        <div class="card-body">
+
+                                            <h6 class="fw-bold text-danger">
+                                                Deducciones
+                                            </h6>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Deducciones</span>
+                                                <span>
+                                                    @det.TotalDeducciones.ToString("C")
+                                                </span>
+                                            </div>
+
+                                            <hr />
+
+                                            <div class="d-flex justify-content-between fw-bold text-success">
+                                                <span>Neto a Pagar</span>
+                                                <span>
+                                                    @det.TotalNeto.ToString("C")
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+    </div>
+
+</div>

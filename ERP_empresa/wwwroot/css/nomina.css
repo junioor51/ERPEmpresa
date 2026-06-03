@@ -1,0 +1,187 @@
+﻿
+/* ---------- Tarjetas ---------- */
+
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    overflow: hidden;
+}
+
+.card-header {
+    font-weight: 600;
+    letter-spacing: .5px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* ---------- Tabs ---------- */
+
+#nominaTabs {
+    border-bottom: none;
+    gap: 8px;
+}
+
+    #nominaTabs .nav-link {
+        border: none;
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-weight: 600;
+        color: #6c757d;
+        background: #f8f9fa;
+        transition: all .25s ease;
+    }
+
+        #nominaTabs .nav-link:hover {
+            background: #e9ecef;
+        }
+
+        #nominaTabs .nav-link.active {
+            background: #0d6efd;
+            color: white;
+        }
+
+/* ---------- Tabla ---------- */
+
+.table {
+    margin-bottom: 0;
+}
+
+    .table thead th {
+        background: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+        font-size: .90rem;
+        font-weight: 700;
+        color: #495057;
+        vertical-align: middle;
+    }
+
+    .table tbody td {
+        vertical-align: middle;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: rgba(13,110,253,.04);
+}
+
+/* ---------- Estados ---------- */
+
+.badge {
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-sm {
+    padding: .35rem .75rem;
+}
+
+.btn-info {
+    color: white;
+}
+
+    .btn-info:hover {
+        color: white;
+    }
+
+.btn-success {
+    color: white;
+}
+
+    .btn-success:hover {
+        color: white;
+    }
+
+.btn-danger {
+    color: white;
+}
+
+    .btn-danger:hover {
+        color: white;
+    }
+
+/* ---------- Formulario ---------- */
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.form-control {
+    border-radius: 10px;
+    min-height: 44px;
+}
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+    }
+
+/* ---------- Recibos ---------- */
+
+.progress {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.recibo-header {
+    background: linear-gradient(135deg,#0d6efd,#0a58ca);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.recibo-total {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #198754;
+}
+
+/* ---------- Totales ---------- */
+
+.total-card {
+    border-left: 5px solid #198754;
+}
+
+    .total-card .card-body {
+        padding: 1rem;
+    }
+
+.total-amount {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .btn-sm {
+        margin-bottom: 4px;
+    }
+
+    .card-header {
+        text-align: center;
+    }
+
+        .card-header h5 {
+            margin-bottom: 10px;
+        }
+}

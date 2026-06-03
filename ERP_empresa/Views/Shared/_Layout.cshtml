@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ERP Modular</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ERP_empresa.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+
+</head>
+<body>
+    <div class="erp-container">
+        <!-- Sidebar -->
+        <aside class="erp-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-hexagon-fill"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Sistema</span>
+                    <span class="brand-sub">ERP Modular</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <!-- PRINCIPAL -->
+                <div class="nav-group-header">PRINCIPAL</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link @(Context.Request.Path == "/" || Context.Request.Path == "/Home/Index" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-grid-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- GESTIÓN -->
+                <div class="nav-group-header">GESTIÓN</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-people-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Usuarios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-shield-check nav-link-icon"></i>
+                            <span class="nav-link-text">Roles y Permisos</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- COMERCIAL -->
+                <div class="nav-group-header">COMERCIAL</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-building nav-link-icon"></i>
+                            <span class="nav-link-text">Clientes</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-truck nav-link-icon"></i>
+                            <span class="nav-link-text">Proveedores</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-box-seam nav-link-icon"></i>
+                            <span class="nav-link-text">Productos</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- OPERACIONES -->
+                <div class="nav-group-header">OPERACIONES</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-cart-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Ventas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bag-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Compras</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-file-earmark-text-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Facturación</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-archive-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Inventario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-kanban-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Proyectos</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- FINANZAS -->
+                <div class="nav-group-header">FINANZAS</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-receipt nav-link-icon"></i>
+                            <span class="nav-link-text">Impuestos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-calculator-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Contabilidad</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bank nav-link-icon"></i>
+                            <span class="nav-link-text">Caja y Bancos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-cash-coin nav-link-icon"></i>
+                            <span class="nav-link-text">Activos Fijos</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- RECURSOS HUMANOS -->
+                <div class="nav-group-header">RECURSOS HUMANOS</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link @(Context.Request.Path.StartsWithSegments("/RecursosHumanos") ? "active" : "")" asp-controller="RecursosHumanos" asp-action="Index">
+                            <i class="bi bi-person-badge-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Recursos Humanos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(Context.Request.Path.StartsWithSegments("/Nomina") ? "active" : "")" asp-controller="Nomina" asp-action="Index">
+                            <i class="bi bi-credit-card-2-front-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Nómina</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- SISTEMA -->
+                <div class="nav-group-header">SISTEMA</div>
+                <ul class="nav flex-column mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bar-chart-line-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Reportes</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-journal-check nav-link-icon"></i>
+                            <span class="nav-link-text">Auditoría</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-gear-fill nav-link-icon"></i>
+                            <span class="nav-link-text">Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="erp-main-wrapper">
+            <main role="main" class="erp-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
