@@ -1,36 +1,59 @@
-﻿@using ErpEmpresa.Models
+﻿﻿@using ErpEmpresa.Models
 @model NominaCabecera
 
-<div class="container mt-3">
-    <div class="card shadow">
-        <div class="card-header bg-white text-center border-bottom">
-            <h3>COMPROBANTE DE PAGO</h3>
-            <p>Período: @Model.PeriodoInicio.ToString("dd/MM/yyyy") - @Model.PeriodoFin.ToString("dd/MM/yyyy")</p>
+<div class="container mt-5">
+    <div class="card border-0 shadow-lg" style="max-width: 800px; margin: auto;">
+        <div class="card-header bg-primary text-white text-center py-4">
+            <h3 class="mb-0 text-uppercase">Comprobante de Pago</h3>
+            <p class="mb-0 opacity-75">Período: @Model.PeriodoInicio.ToString("dd/MM/yyyy") al @Model.PeriodoFin.ToString("dd/MM/yyyy")</p>
         </div>
-        <div class="card-body">
+
+        <div class="card-body p-4">
             @if (Model.Detalles != null && Model.Detalles.Any())
             {
                 @foreach (var det in Model.Detalles)
                 {
-                    <div class="row mb-4">
-                        <div class="col-md-12">
-                            <h5>Empleado: @det.Empleado?.Nombres @det.Empleado?.ApellidoPaterno</h5>
-                            <p>Puesto: @det.Empleado?.Puesto?.Nombre</p>
-                        </div>
-                        <div class="col-md-6">
-                            <h6 class="border-bottom">Percepciones</h6>
-                            <div class="d-flex justify-content-between"><span>Sueldo Base:</span><span>@det.SalarioBasePeriodo.ToString("C")</span></div>
-                            <div class="d-flex justify-content-between fw-bold mt-2"><span>Total Percepciones:</span><span>@det.TotalPercepciones.ToString("C")</span></div>
-                        </div>
-                        <div class="col-md-6">
-                            <h6 class="border-bottom">Deducciones</h6>
-                            <div class="d-flex justify-content-between"><span>Total Deducciones:</span><span>@det.TotalDeducciones.ToString("C")</span></div>
-                            <div class="d-flex justify-content-between fw-bold mt-3 text-success"><span>NETO A PAGAR:</span><span>@det.TotalNeto.ToString("C")</span></div>
+                    <div class="mb-4 border-bottom pb-3">
+                        <h5 class="text-primary mb-1">@det.Empleado?.Nombres @det.Empleado?.ApellidoPaterno</h5>
+                        <small class="text-muted d-block mb-3">Puesto: @(det.Empleado?.Puesto?.Nombre ?? "N/A")</small>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-1 text-muted small">Sueldo Base:</p>
+                                <p class="fw-bold">@det.SalarioBasePeriodo.ToString("C")</p>
+                            </div>
+                            <div class="col-6 text-end">
+                                <p class="mb-1 text-muted small">Neto a Pagar:</p>
+                                <p class="fw-bold text-success h5">@det.TotalNeto.ToString("C")</p>
+                            </div>
                         </div>
                     </div>
-                    <hr />
                 }
             }
+            else
+            {
+                <div class="alert alert-warning text-center">No hay detalles registrados para esta nómina.</div>
+            }
+        </div>
+
+        <div class="card-footer bg-white border-0 pt-0 pb-4 text-center">
+            <div class="d-flex justify-content-center align-items-center gap-3">
+                <a asp-action="Index" class="btn btn-link text-muted text-decoration-none">
+                    <i class="fas fa-arrow-left me-1"></i> Volver al historial
+                </a>
+
+                <div class="border-start ps-3 ms-2 text-start">
+                    <span class="text-muted d-block" style="font-size: 0.7rem;">EXPORTAR DOCUMENTO:</span>
+                    <div class="btn-group">
+                        <a asp-action="ExportarExcel" asp-route-id="@Model.NominaID" class="btn btn-sm btn-outline-success px-3">
+                            <i class="fas fa-file-excel me-1"></i> Excel
+                        </a>
+                        <a asp-action="ExportarPDF" asp-route-id="@Model.NominaID" class="btn btn-sm btn-outline-danger px-3">
+                            <i class="fas fa-file-pdf me-1"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

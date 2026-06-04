@@ -1,5 +1,56 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿﻿@model IEnumerable<ErpEmpresa.Models.Empleado>
+
 @{
+    ViewData["Title"] = "Procesar Nómina";
 }
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5>Procesar Nuevo Período</h5>
+        <form method="post" asp-action="Procesar">
+            <div class="row">
+                <div class="col-md-5">
+                    <label>Fecha Inicio</label>
+                    <input type="date" name="periodoInicio" class="form-control" required />
+                </div>
+                <div class="col-md-5">
+                    <label>Fecha Fin</label>
+                    <input type="date" name="periodoFin" class="form-control" required />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Procesar</button>
+                </div>
+            </div>
+        </form>
+
+        <hr />
+
+        <h6>Empleados Activos a incluir en el procesamiento:</h6>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Puesto</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.Empleados != null)
+                {
+                    foreach (var emp in (List<ErpEmpresa.Models.Empleado>)ViewBag.Empleados)
+                    {
+                        <tr>
+                            <td>@emp.NumeroEmpleado</td>
+                            <td>@emp.Nombres @emp.ApellidoPaterno</td>
+                            <td>@emp.Puesto?.Nombre</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="3">No hay empleados activos para procesar.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
