@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using ErpEmpresa.Models;
+using ERP_empresa.Models;
 
-namespace ErpEmpresa.Services
+namespace ERP_empresa.Services
 {
     public interface IEmpleadoService
     {

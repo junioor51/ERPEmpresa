@@ -3,10 +3,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ErpEmpresa.Data;
-using ErpEmpresa.Models;
+using ERP_empresa.Data;
+using ERP_empresa.Models;
 
-namespace ErpEmpresa.Controllers
+// Namespace and using directives standardized to ERP_empresa
+namespace ERP_empresa.Controllers
 {
     public class RecursosHumanosController : Controller
     {

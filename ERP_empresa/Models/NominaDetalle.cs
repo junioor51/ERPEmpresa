@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ErpEmpresa.Models
+namespace ERP_empresa.Models
 {
     [Table("NominaDetalle")]
     public class NominaDetalle

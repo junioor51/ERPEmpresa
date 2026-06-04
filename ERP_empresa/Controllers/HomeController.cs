@@ -1,9 +1,10 @@
-using ErpEmpresa.Models;
+using ERP_empresa.Models;
+using ErpEmpresa = ERP_empresa;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Collections.Generic;
 
-namespace ErpEmpresa.Controllers
+namespace ERP_empresa.Controllers
 {
     public class HomeController : Controller
     {

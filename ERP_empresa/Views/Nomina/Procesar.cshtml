@@ -1,4 +1,4 @@
-﻿﻿@model IEnumerable<ErpEmpresa.Models.Empleado>
+﻿@model IEnumerable<ERP_empresa.Models.Empleado>
 
 @{
     ViewData["Title"] = "Procesar Nómina";
@@ -37,7 +37,7 @@
             <tbody>
                 @if (ViewBag.Empleados != null)
                 {
-                    foreach (var emp in (List<ErpEmpresa.Models.Empleado>)ViewBag.Empleados)
+                    foreach (var emp in (List<ERP_empresa.Models.Empleado>)ViewBag.Empleados)
                     {
                         <tr>
                             <td>@emp.NumeroEmpleado</td>

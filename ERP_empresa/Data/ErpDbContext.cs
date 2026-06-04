@@ -1,7 +1,7 @@
-﻿using ErpEmpresa.Models;
+﻿using ERP_empresa.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace ErpEmpresa.Data
+namespace ERP_empresa.Data
 {
     public class ErpDbContext : DbContext
     {

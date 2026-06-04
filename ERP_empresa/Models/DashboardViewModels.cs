@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace ErpEmpresa.Models
+namespace ERP_empresa.Models
 {
     public class DashboardStatModel
     {

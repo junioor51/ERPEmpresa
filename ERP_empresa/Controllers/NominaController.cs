@@ -1,13 +1,13 @@
-﻿using ErpEmpresa.Models;
-using ErpEmpresa.Data;
-using ErpEmpresa.Services;
+﻿using ERP_empresa.Models;
+using ERP_empresa.Data;
+using ERP_empresa.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace ErpEmpresa.Controllers
+namespace ERP_empresa.Controllers
 {
     public class NominaController : Controller
     {

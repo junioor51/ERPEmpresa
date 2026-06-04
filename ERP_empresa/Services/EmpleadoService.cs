@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using ErpEmpresa.Data;
-using ErpEmpresa.Models;
+using ERP_empresa.Data;
+using ERP_empresa.Models;
 
-namespace ErpEmpresa.Services
+namespace ERP_empresa.Services
 {
     public class EmpleadoService : IEmpleadoService
     {

@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ErpEmpresa.Models
+namespace ERP_empresa.Models
+
 {
     public class Departamento
     {
